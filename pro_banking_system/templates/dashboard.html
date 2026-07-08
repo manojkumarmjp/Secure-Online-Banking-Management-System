@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel='stylesheet' href='/static/style.css'>
+</head>
+<body>
+
+<div class='navbar'>
+<div class='brand'><span class='brand-mark'>PB</span><span>Bank Dashboard</span></div>
+<div class='nav-actions'>
+<a class='btn secondary' href='/transactions'>History</a>
+<a class='btn secondary' href='/report'>Report</a>
+<a class='btn secondary' href='/loan'>Loan</a>
+<a class='btn' href='/admin'>Admin</a>
+<a class='btn pink' href='/logout'>Logout</a>
+</div>
+</div>
+
+<div class='container'>
+{% if message %}
+<p class='notice success'>{{ message }}</p>
+{% endif %}
+{% if error %}
+<p class='notice error'>{{ error }}</p>
+{% endif %}
+
+<div class='dashboard-hero'>
+<div class='card balance-card reveal'>
+<h2>Welcome {{ user.name }}</h2>
+<p>Available balance</p>
+<h1>Rs. {{ user.balance }}</h1>
+</div>
+<div class='card reveal'>
+<h2>Smart Summary</h2>
+<p class='section-subtitle'>{{ insights.summary }}</p>
+<p><b>Withdrawn today:</b> Rs. {{ insights.withdrawn_today }}</p>
+<p><b>Daily limit:</b> Rs. {{ user.daily_withdrawal_limit }}</p>
+<p><b>Scheduled deposits:</b> Rs. {{ insights.scheduled_deposit_total }}</p>
+<p><b>Pending deposits:</b> Rs. {{ insights.pending_deposit_total }}</p>
+<p><b>AI tip:</b> {{ insights.ai_tip }}</p>
+</div>
+</div>
+
+<div class='grid'>
+<div class='card reveal'>
+<h2>Deposit Features</h2>
+<form method='POST' action='/deposit'>
+<input type='number' name='amount' placeholder='Amount' required>
+<select name='method'>
+<option>Cash Deposit</option>
+<option>Online Money Deposit</option>
+<option>Cheque Deposit</option>
+<option>QR Code Deposit</option>
+<option>UPI Deposit</option>
+<option>Multiple Account Deposit</option>
+</select>
+<select name='deposit_kind'>
+<option>Standard Deposit</option>
+<option>Fixed Deposit</option>
+<option>Recurring Deposit</option>
+</select>
+<input type='text' name='target_account' placeholder='Target account / UPI / account number'>
+<label class='field-label'>Schedule deposit date/time. Scheduled deposits will not add to available balance.</label>
+<input type='datetime-local' name='scheduled_for'>
+<select name='security_mode'>
+<option>OTP</option>
+<option>Fingerprint</option>
+<option>Face Recognition</option>
+<option>Transaction Password</option>
+</select>
+<br><br>
+<button class='btn green'>Submit Deposit</button>
+</form>
+</div>
+
+<div class='card reveal'>
+<h2>Withdraw Features</h2>
+<form method='POST' action='/withdraw'>
+<input type='number' name='amount' placeholder='Amount' required>
+<select name='method'>
+<option>Cash Withdrawal</option>
+<option>ATM Withdrawal</option>
+<option>UPI Cash Withdrawal</option>
+<option>Bank Transfer</option>
+<option>Cardless ATM</option>
+</select>
+<input type='text' name='target_account' placeholder='ATM/UPI/bank target'>
+<input type='password' name='pin' placeholder='Secure PIN (default 1234)' required>
+<input type='password' name='transaction_password' placeholder='Transaction password (optional)'>
+<input type='datetime-local' name='scheduled_for'>
+<select name='security_mode'>
+<option>PIN + OTP</option>
+<option>Fingerprint</option>
+<option>Face Recognition</option>
+<option>Biometric + OTP</option>
+</select>
+<br><br>
+<button class='btn pink'>Submit Withdrawal</button>
+</form>
+</div>
+</div>
+
+<div class='card reveal'>
+<h2>Recent Activity</h2>
+<div class='table-wrap'>
+<table>
+<tr><th>ID</th><th>Type</th><th>Method</th><th>Amount</th><th>Status</th><th>Receipt</th></tr>
+{% for t in transactions %}
+<tr>
+<td>{{ t.id }}</td>
+<td>{{ t.type }}</td>
+<td>{{ t.method }}</td>
+<td>{{ t.amount }}</td>
+<td><span class='badge'>{{ t.status }}</span></td>
+<td><a class='btn secondary' href='/receipt/{{ t.id }}'>Download</a></td>
+</tr>
+{% endfor %}
+</table>
+</div>
+</div>
+</div>
+
+<script src='/static/app.js'></script>
+</body>
+</html>

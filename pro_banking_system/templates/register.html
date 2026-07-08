@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<link rel='stylesheet' href='/static/style.css'>
+<script crossorigin src='https://unpkg.com/react@18/umd/react.production.min.js'></script>
+<script crossorigin src='https://unpkg.com/react-dom@18/umd/react-dom.production.min.js'></script>
+</head>
+<body>
+<div id='react-root' data-page='register' data-message='{{ message or "" }}' data-error='{{ error or "" }}'>
+<div class='auth-wrap'>
+<div class='auth-layout'>
+<div class='card auth-card'>
+<span class='badge'>Register Section</span>
+<h1>Create your account</h1>
+{% if message %}
+<p class='notice success'>{{ message }}</p>
+{% endif %}
+{% if error %}
+<p class='notice error'>{{ error }}</p>
+{% endif %}
+<form method='POST'>
+<input type='text' name='name' placeholder='Full Name' required>
+<input type='email' name='email' placeholder='Email' required>
+<input type='tel' name='phone' placeholder='Phone Number' required>
+<input type='password' name='password' placeholder='Password' required>
+<br><br>
+<button class='btn'>Register</button>
+</form>
+</div>
+<div class='card auth-side'>
+<span class='badge'>Login Section</span>
+<h2>Already registered?</h2>
+<p class='section-subtitle'>Go to login and use your phone number with the project OTP.</p>
+<a class='btn secondary' href='/login'>Login</a>
+</div>
+</div>
+</div>
+</div>
+<script src='/static/app.js'></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Transactions</title>
+<link rel='stylesheet' href='/static/style.css'>
+</head>
+<body>
+<div class='navbar'>
+<div class='brand'><span class='brand-mark'>PB</span><span>Transactions</span></div>
+<div class='nav-actions'><a class='btn secondary' href='/dashboard'>Dashboard</a><a class='btn' href='/report'>Report</a><a class='btn pink' href='/logout'>Logout</a></div>
+</div>
+<div class='container'>
+<div class='card reveal'>
+<h1>Transaction History</h1>
+<p class='section-subtitle'>Deposits, withdrawals, failed transactions, approvals, schedules, notifications, and receipts.</p>
+<div class='table-wrap'>
+<table>
+<tr>
+<th>ID</th><th>Type</th><th>Method</th><th>Amount</th><th>Status</th><th>Risk</th><th>Failure</th><th>Date</th><th>Receipt</th>
+</tr>
+{% for t in transactions %}
+<tr>
+<td>{{ t.id }}</td>
+<td>{{ t.type }}</td>
+<td>{{ t.method }}</td>
+<td>{{ t.amount }}</td>
+<td><span class='badge'>{{ t.status }}</span></td>
+<td>{{ t.risk_score }}</td>
+<td>{{ t.failure_reason or '-' }}</td>
+<td>{{ t.date }}</td>
+<td><a class='btn secondary' href='/receipt/{{ t.id }}'>Download</a></td>
+</tr>
+{% endfor %}
+</table>
+</div>
+</div>
+</div>
+<script src='/static/app.js'></script>
+</body>
+</html>

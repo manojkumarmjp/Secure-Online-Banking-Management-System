@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>OTP Verification</title>
+<link rel='stylesheet' href='/static/style.css'>
+<script crossorigin src='https://unpkg.com/react@18/umd/react.production.min.js'></script>
+<script crossorigin src='https://unpkg.com/react-dom@18/umd/react-dom.production.min.js'></script>
+</head>
+<body>
+<div id='react-root' data-page='otp' data-phone='{{ phone }}' data-error='{{ error or "" }}' data-otp='{{ otp or "" }}'>
+<div class='auth-wrap'>
+<div class='card auth-card'>
+<h1>Verify OTP</h1>
+{% if error %}
+<p class='notice error'>{{ error }}</p>
+{% endif %}
+<p class='section-subtitle'>Enter the one-time code sent to {{ phone or "your phone" }}.</p>
+{% if otp %}
+<p class='notice success'>Project OTP: {{ otp }}</p>
+{% endif %}
+<form method='POST'>
+<input type='number' name='otp' placeholder='Enter OTP' required>
+<br><br>
+<button class='btn green'>Verify</button>
+</form>
+</div>
+</div>
+</div>
+<script src='/static/app.js'></script>
+</body>
+</html>

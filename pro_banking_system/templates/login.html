@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel='stylesheet' href='/static/style.css'>
+<script crossorigin src='https://unpkg.com/react@18/umd/react.production.min.js'></script>
+<script crossorigin src='https://unpkg.com/react-dom@18/umd/react-dom.production.min.js'></script>
+</head>
+<body>
+<div id='react-root' data-page='login' data-message='{{ message or "" }}' data-error='{{ error or "" }}'>
+<div class='auth-wrap'>
+<div class='auth-layout'>
+<div class='card auth-card'>
+<span class='badge'>Login Section</span>
+<h1>Welcome back</h1>
+{% if message %}
+<p class='notice success'>{{ message }}</p>
+{% endif %}
+{% if error %}
+<p class='notice error'>{{ error }}</p>
+{% endif %}
+<form method='POST'>
+<input type='tel' name='phone' placeholder='Phone Number' required>
+<br><br>
+<button class='btn'>Send OTP</button>
+</form>
+</div>
+<div class='card auth-side'>
+<span class='badge'>Register Section</span>
+<h2>New to ProBank?</h2>
+<p class='section-subtitle'>Create an account first, then use phone OTP login.</p>
+<a class='btn secondary' href='/register'>Create Account</a>
+</div>
+</div>
+</div>
+</div>
+<script src='/static/app.js'></script>
+</body>
+</html>

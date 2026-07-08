@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pro Banking System</title>
+<link rel='stylesheet' href='/static/style.css'>
+<script crossorigin src='https://unpkg.com/react@18/umd/react.production.min.js'></script>
+<script crossorigin src='https://unpkg.com/react-dom@18/umd/react-dom.production.min.js'></script>
+</head>
+<body>
+
+<div id='react-root' data-page='home'>
+<div class='app-shell'>
+<header class='topbar'>
+<a class='brand' href='/'><span class='brand-mark'>PB</span><span>ProBank</span></a>
+<nav class='nav-actions'>
+<a class='btn secondary' href='/login'>Login</a>
+<a class='btn' href='/register'>Open Account</a>
+</nav>
+</header>
+<main class='hero'>
+<section class='hero-copy reveal'>
+<h1>Colorful digital banking for <span class='accent-text'>everyday money</span></h1>
+<p>Track balances, move funds, review transactions, and apply for loans from one bright banking workspace.</p>
+<div class='hero-actions'>
+<a class='btn' href='/register'>Get Started</a>
+<a class='btn secondary' href='/login'>I already have an account</a>
+</div>
+</section>
+<aside class='hero-panel balance-visual reveal'>
+<div class='card-chip'></div>
+<div class='card-number'>4582  8801  2468</div>
+<p>Smart account dashboard</p>
+<div class='mini-stat-row'>
+<div class='mini-stat'>Savings<b>+18%</b></div>
+<div class='mini-stat'>Security<b>OTP</b></div>
+<div class='mini-stat'>Loans<b>Fast</b></div>
+</div>
+</aside>
+</main>
+</div>
+</div>
+
+<script src='/static/app.js'></script>
+</body>
+</html>

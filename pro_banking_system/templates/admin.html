@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<link rel='stylesheet' href='/static/style.css'>
+</head>
+<body>
+<div class='navbar'>
+<div class='brand'><span class='brand-mark'>PB</span><span>Admin Dashboard</span></div>
+<div class='nav-actions'><a class='btn secondary' href='/dashboard'>User Dashboard</a><a class='btn secondary' href='/transactions'>Transactions</a><a class='btn pink' href='/logout'>Logout</a></div>
+</div>
+
+<div class='container'>
+<div class='grid'>
+<div class='card reveal'><span class='badge'>Users</span><h1>{{ users|length }}</h1></div>
+<div class='card reveal'><span class='badge'>Pending Review</span><h1>{{ pending|length }}</h1></div>
+</div>
+
+<div class='card reveal'>
+<h2>Approve / Reject Suspicious Transactions</h2>
+<div class='table-wrap'>
+<table>
+<tr><th>ID</th><th>User</th><th>Type</th><th>Method</th><th>Amount</th><th>Risk</th><th>Action</th></tr>
+{% for t in pending %}
+<tr>
+<td>{{ t.id }}</td><td>{{ t.user_id }}</td><td>{{ t.type }}</td><td>{{ t.method }}</td><td>{{ t.amount }}</td><td>{{ t.risk_score }}</td>
+<td>
+<form class='inline-form' method='POST' action='/admin/transaction/{{ t.id }}/approve'><button class='btn green'>Approve</button></form>
+<form class='inline-form' method='POST' action='/admin/transaction/{{ t.id }}/reject'><button class='btn pink'>Reject</button></form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+</div>
+
+<div class='card reveal'>
+<h2>Users, Limits, Freeze Controls</h2>
+<div class='table-wrap'>
+<table>
+<tr><th>ID</th><th>Name</th><th>Email</th><th>Balance</th><th>Limit</th><th>Frozen</th><th>Controls</th></tr>
+{% for u in users %}
+<tr>
+<td>{{ u.id }}</td><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.balance }}</td><td>{{ u.daily_withdrawal_limit }}</td><td>{{ u.is_frozen }}</td>
+<td>
+<form class='inline-form' method='POST' action='/admin/user/{{ u.id }}/limit'><input class='compact-input' name='daily_withdrawal_limit' placeholder='New limit'><button class='btn secondary'>Set</button></form>
+<form class='inline-form' method='POST' action='/admin/user/{{ u.id }}/freeze'><button class='btn pink'>Freeze</button></form>
+<form class='inline-form' method='POST' action='/admin/user/{{ u.id }}/unfreeze'><button class='btn green'>Unfreeze</button></form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+</div>
+
+<div class='card reveal'>
+<h2>Transaction Logs & Failed Tracking</h2>
+<div class='table-wrap'>
+<table>
+<tr><th>ID</th><th>User</th><th>Type</th><th>Method</th><th>Amount</th><th>Status</th><th>Failure</th><th>Notification</th></tr>
+{% for t in transactions %}
+<tr>
+<td>{{ t.id }}</td><td>{{ t.user_id }}</td><td>{{ t.type }}</td><td>{{ t.method }}</td><td>{{ t.amount }}</td><td>{{ t.status }}</td><td>{{ t.failure_reason or '-' }}</td><td>{{ t.notification }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+</div>
+
+<div class='card reveal'>
+<h2>Loan Requests</h2>
+<div class='table-wrap'>
+<table>
+<tr><th>ID</th><th>User ID</th><th>Amount</th><th>Status</th></tr>
+{% for l in loans %}
+<tr><td>{{ l.id }}</td><td>{{ l.user_id }}</td><td>{{ l.amount }}</td><td><span class='badge'>{{ l.status }}</span></td></tr>
+{% endfor %}
+</table>
+</div>
+</div>
+</div>
+<script src='/static/app.js'></script>
+</body>
+</html>
